@@ -20,6 +20,7 @@ const projects: OpenSourceProject[] = [
     links: [
       { label: 'Source', href: github + '/joinmask' },
       { label: 'Live demo', href: 'https://joinmask.pages.dev/' },
+      { label: 'Case study', href: '/joinmask-case-study.html' },
     ],
   },
   {
