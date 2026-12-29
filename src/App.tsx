@@ -12,6 +12,7 @@ import Scene from './components/Scene';
 import About from './components/About';
 import Seasons from './components/Seasons';
 import Originals from './components/Originals';
+import OpenSource from './components/OpenSource';
 import TopPicks from './components/TopPicks';
 import Skills from './components/Skills';
 import Achievements from './components/Achievements';
@@ -97,6 +98,7 @@ function Series() {
     about: <About />,
     journey: <Seasons />,
     originals: <Originals onOpen={setProject} />,
+    opensource: <OpenSource />,
     picks: <TopPicks />,
     skills: <Skills />,
     moments: <Achievements />,

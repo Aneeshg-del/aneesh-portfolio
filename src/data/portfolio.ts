@@ -841,6 +841,7 @@ export type SectionId =
   | 'about'
   | 'journey'
   | 'originals'
+  | 'opensource'
   | 'picks'
   | 'skills'
   | 'moments'
@@ -859,7 +860,7 @@ export const viewerProfiles: {
     blurb: 'The full series, in order',
     color: '#e5132b',
     order: [
-      'about', 'journey', 'originals',
+      'about', 'journey', 'originals', 'opensource',
       'picks', 'skills', 'moments', 'story',
     ],
   },
@@ -869,17 +870,17 @@ export const viewerProfiles: {
     blurb: 'Resume, experience, and capabilities first',
     color: '#4cc9ff',
     order: [
-      'story', 'originals', 'skills',
+      'story', 'originals', 'skills', 'opensource',
       'moments', 'about', 'journey', 'picks',
     ],
   },
   {
     id: 'developer',
     name: 'Collaborator',
-    blurb: 'Case studies, methods, and tools first',
+    blurb: 'Open-source tools, case studies, and methods first',
     color: '#46e3a8',
     order: [
-      'originals', 'skills', 'moments',
+      'opensource', 'originals', 'skills', 'moments',
       'journey', 'about', 'picks', 'story',
     ],
   },
@@ -890,7 +891,7 @@ export const viewerProfiles: {
     color: '#ffb547',
     order: [
       'journey', 'picks', 'about',
-      'originals', 'moments', 'skills', 'story',
+      'originals', 'opensource', 'moments', 'skills', 'story',
     ],
   },
 ];
@@ -919,6 +920,12 @@ export const sectionMeta: Record<
     card: 'Selected Case Studies',
     meta: `${projects.length} Stories · Professional work`,
     palette: crimson,
+  },
+  opensource: {
+    nav: 'Open Source',
+    card: 'Open Source',
+    meta: 'Independent projects · Upstream contributions',
+    palette: jade,
   },
   picks: {
     nav: 'Highlights',

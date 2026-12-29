@@ -48,6 +48,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Contain transient animation overflow on narrow screens without creating
+   a scroll container that would interfere with sticky sections or swipe rails. */
+@media (max-width: 1023px) {
+  #root { overflow-x: clip; }
+}
+
 ::selection {
   background: var(--color-crimson);
   color: white;
