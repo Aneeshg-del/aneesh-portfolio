@@ -48,10 +48,13 @@ const projects: OpenSourceProject[] = [
   },
   {
     name: 'FRIDAY macOS',
-    status: 'Development · review candidate',
+    status: 'Source beta · v0.5.0-beta',
     description: 'A native macOS voice assistant exploring local-first workflows, accessible controls, and optional AI providers.',
-    evidence: 'Native build and XCTest coverage, with manual VoiceOver walkthroughs. No public release claimed.',
-    links: [{ label: 'Source', href: github + '/friday-macos' }],
+    evidence: 'Source-only prerelease; native build and XCTest coverage, with manual VoiceOver walkthroughs. No signed or notarized binary.',
+    links: [
+      { label: 'Source', href: github + '/friday-macos' },
+      { label: 'Release', href: github + '/friday-macos/releases/tag/v0.5.0-beta' },
+    ],
   },
 ];
 
