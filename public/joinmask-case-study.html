@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JoinMask case study — Preserving CSV joins while masking data | Aneesh Ganja</title>
+<meta name="description" content="How JoinMask uses local browser processing, domain-separated HMAC pseudonymization, and independent verification to mask related CSV tables. Built with AI-assisted delivery.">
+<link rel="canonical" href="https://aneesh-portfolio.pages.dev/joinmask-case-study.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="JoinMask: Mask your data. Keep your joins.">
+<meta property="og:description" content="A program-management and engineering case study in local-first CSV masking, release gates, and privacy boundaries.">
+<meta property="og:url" content="https://aneesh-portfolio.pages.dev/joinmask-case-study.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+:root{color-scheme:dark;--bg:#101d25;--panel:#172831;--text:#e6eef0;--muted:#b8c9ce;--accent:#8be8c1;--line:#38505a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:4px}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}header,main,footer{width:min(880px,100% - 40px);margin:auto}header{padding:28px 0;border-bottom:1px solid var(--line)}main{padding:42px 0 60px}h1{font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.05;letter-spacing:-.045em;margin:.25em 0}h2{font-size:1.5rem;line-height:1.25;margin:2.3rem 0 .8rem}p,li{max-width:75ch}.lead{font-size:1.2rem;color:var(--muted)}.eyebrow{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}.button{display:inline-block;border:1px solid var(--accent);padding:10px 16px;border-radius:8px;font-weight:700}.primary{background:var(--accent);color:#102821}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:26px 0}.metric,.example,.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}.metric strong{font-size:1.65rem;display:block;color:var(--accent);line-height:1.25}.metric span,.muted{color:var(--muted);font-size:.9rem}.example{display:grid;gap:12px}.example-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}.example-row span{overflow-wrap:anywhere}.arrow{color:var(--accent)}code{font-family:ui-monospace,monospace;color:var(--accent);overflow-wrap:anywhere}footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted)}@media(max-width:440px){header,main,footer{width:calc(100% - 28px)}.example-row{grid-template-columns:1fr}.arrow{display:none}} 
+</style>
+</head>
+<body>
+<header><nav aria-label="Site navigation"><a href="/">← Aneesh Ganja · Portfolio</a></nav></header>
+<main>
+<article>
+<p class="eyebrow">Open-source case study · v0.1.0 · MIT</p>
+<h1>Mask your data. Keep your joins.</h1>
+<p class="lead">JoinMask is a browser-local studio for masking related CSV exports without breaking confirmed relationships. This case study explains the product decisions, implementation and release evidence—not customer adoption.</p>
+<div class="actions"><a class="button primary" href="https://joinmask.pages.dev/">Try the synthetic demo</a><a class="button" href="https://github.com/Aneeshg-del/joinmask">View source</a></div>
+<section aria-label="Release and benchmark figures" class="metrics">
+<div class="metric"><strong>34</strong><span>Automated tests at v0.1.0 release</span></div>
+<div class="metric"><strong>841 ms</strong><span>Median end-to-end time, 50,000 synthetic rows, three runs</span></div>
+<div class="metric"><strong>0</strong><span>Third-party runtime dependencies</span></div>
+</section>
+<h2>The problem</h2>
+<p>When debugging or sharing exports from multiple systems, simply replacing an identifier in each file can break relationships between customers, orders and support tickets. Keeping the joins is useful; revealing the underlying identifiers is not. JoinMask tackles that specific workflow, without claiming to make arbitrary datasets anonymous.</p>
+<h2>The product decision: preserve relationships, not raw IDs</h2>
+<div class="example" aria-label="Illustrative consistent pseudonym example">
+<div class="example-row"><span>Customers: <code>C-042</code></span><span class="arrow" aria-hidden="true">→</span><span>Customers: <code>cust_a1…</code></span></div>
+<div class="example-row"><span>Orders: <code>C-042</code></span><span class="arrow" aria-hidden="true">→</span><span>Orders: <code>cust_a1…</code></span></div>
+<p class="muted">Illustrative labels only, not literal output or real data. Confirmed linked columns share a domain; unrelated domains remain isolated.</p>
+</div>
+<p>The five-step workflow is Import → Relationships → Masking → Verify → Export. Users explicitly confirm relationships and choose whether to retain, drop, redact or pseudonymize individual columns. Hints are suggestions, not proof of a relationship.</p>
+<h2>Architecture and safeguards</h2>
+<ul>
+<li>Local Web Worker processing with a fresh, non-extractable Web Crypto HMAC-SHA256 key per run; consistent pseudonyms within confirmed domains, collision detection and rehashing.</li>
+<li>Bounded parsing and preflight limits, no persistent mapping vault, and a restrictive content security policy.</li>
+<li>Independent re-parsing checks structure and confirmed key relationships. A separate masking-review gate detects residual identifiers and unreviewed decisions. Changing inputs or rules invalidates earlier approvals.</li>
+<li>Formula-injection protection for spreadsheet-bound data and a shareable report that avoids original names and raw values.</li>
+</ul>
+<div class="note"><strong>Integrity PASS does not mean safe disclosure.</strong> Retained values, distributions and quasi-identifiers may still permit re-identification. Human review is necessary.</div>
+<h2>How I approached delivery</h2>
+<p>As an independent builder with a program-management and AI operations background, I used AI coding agents for implementation and iteration, with explicit scope, acceptance criteria, regression testing, privacy review, release gates and maintainer decisions. The v0.1.0 release deliberately kept the scope to UTF-8 CSVs with single-column keys. Synthetic test data, rather than customer files, supported repeatable verification.</p>
+<h2>Evidence and its limits</h2>
+<p>The documented three-run Phase 3 benchmark measured 50,000 synthetic rows on Chrome on an M2 MacBook Air with 8 GB RAM: median 841 ms, maximum 922 ms end-to-end, and a peak browser process-tree RSS delta of approximately 271 MiB. These are controlled measurements, not guarantees of performance on all datasets or devices. The default import ceiling is 50,000 rows per table and 75,000 total.</p>
+<p>The released project documents 34 automated tests and offline processing after the initial assets load. Chrome/Chromium was verified; the maintainer completed a manual Safari smoke test. Firefox and automated cross-browser coverage remained unverified. The app is not yet an installable offline PWA.</p>
+<p>What is not established: production adoption, customer satisfaction, quantified business savings, or comprehensive anonymization. Those outcomes need independent evidence.</p>
+<h2>Try it, inspect it, contribute</h2>
+<p>Use the built-in synthetic sample (no real personal data needed), inspect the relationship map and compare Integrity with Masking Review. Feedback on usability, supported formats and larger datasets is especially useful.</p>
+<ul><li><a href="https://github.com/Aneeshg-del/joinmask/releases/tag/v0.1.0">Release v0.1.0</a></li><li><a href="https://github.com/Aneeshg-del/joinmask/blob/main/README.md">Technical README, benchmark methodology and limitations</a></li><li><a href="https://github.com/Aneeshg-del/joinmask/blob/main/SECURITY.md">Security policy and private reporting guidance</a></li></ul>
+</article>
+</main>
+<footer>Independent project by <a href="https://github.com/Aneeshg-del">Aneesh Ganja</a>. Not affiliated with an employer.</footer>
+</body>
+</html>
