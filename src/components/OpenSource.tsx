@@ -38,10 +38,13 @@ const projects: OpenSourceProject[] = [
   },
   {
     name: 'Local AI Manager',
-    status: 'v0.1.1 candidate · unreleased',
+    status: 'Released · v0.1.1',
     description: 'Inspect local Ollama availability, model inventory, running models, and hardware readiness from a Python CLI.',
     evidence: 'Loopback-only requests, bounded responses, and shareable reports. Runner information is reported, not inferred.',
-    links: [{ label: 'Source', href: github + '/local-ai-manager' }],
+    links: [
+      { label: 'Source', href: github + '/local-ai-manager' },
+      { label: 'Release', href: github + '/local-ai-manager/releases/tag/v0.1.1' },
+    ],
   },
   {
     name: 'FRIDAY macOS',
